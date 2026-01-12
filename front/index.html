@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Hidden Option Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        button {
+            margin: 5px;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+        .hidden-controls {
+            margin-top: 20px;
+            padding: 20px;
+            border: 2px solid #333;
+            border-radius: 5px;
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Select Hidden Option Example</h1>
+    <form id="selectForm" action="http://localhost:3000/selected" method="post">
+        <p><label for="selected">Choose an option:</label></p>
+        <select id="selected" name="selected">
+            <option value="visible1">Visible Option 1</option>
+            <option value="visible2">Visible Option 2</option>
+            <option value="hidden1" style="display:none;">Hidden Option 1</option>
+            <option value="hidden2" style="display:none;">Hidden Option 2</option>
+        </select>
+        <input type="submit" value="Submit">
+    </form>
+
+    <div class="hidden-controls">
+        <h2>非表示項目を選択してPOST</h2>
+        <button type="button" onclick="selectAndSubmit('hidden1')">Hidden Option 1 を選択してPOST</button>
+        <button type="button" onclick="selectAndSubmit('hidden2')">Hidden Option 2 を選択してPOST</button>
+    </div>
+
+    <script>
+        function selectAndSubmit(value) {
+            const selectElement = document.getElementById('selected');
+            const form = document.getElementById('selectForm');
+
+            // 選択された値を設定
+            selectElement.value = value;
+
+            console.log('Selected value:', value);
+
+            // フォームを送信
+            form.submit();
+        }
+    </script>
+</body>
+</html>
